@@ -1,0 +1,77 @@
+{
+  "failed": 0,
+  "headline": {
+    "attribution": {
+      "accuracy": 1.0,
+      "checked": 9,
+      "correct": 9
+    },
+    "claims": {
+      "all_headline_claims_hold": true,
+      "attribution_recovers_planted_stage": true,
+      "every_unstable_question_diverges_somewhere": true,
+      "pass_at_k_exceeds_pass_in_all_k": true,
+      "stable_questions_all_pass": true
+    },
+    "gap_pass_at_k_minus_all": 0.75,
+    "k": 8,
+    "n_questions": 12,
+    "pass_at_1": 0.6354,
+    "pass_at_k": 1.0,
+    "pass_in_all_k": 0.25
+  },
+  "passed": 10,
+  "results": [
+    {
+      "detail": "n=12 planted=9",
+      "name": "G1 corpus structure: 12 questions, 3 stable, 3 planted per stage",
+      "passed": true
+    },
+    {
+      "detail": "stable ids=q01,q02,q03",
+      "name": "G2 stable questions pass all K runs; no divergence attributed",
+      "passed": true
+    },
+    {
+      "detail": "pass@1=0.6354 pass@k=1.0 all=0.25 gap=0.75",
+      "name": "G3 headline gap: pass@k strictly exceeds pass-in-all-k",
+      "passed": true
+    },
+    {
+      "detail": "checked=9 correct=9",
+      "name": "G4 attribution recovers the planted stage on every divergent unstable question",
+      "passed": true
+    },
+    {
+      "detail": "stages={'reasoning': 3, 'retrieval': 3, 'tool_choice': 3}",
+      "name": "G5 attribution correct within each planted stage separately",
+      "passed": true
+    },
+    {
+      "detail": "seeded per question+run+stage",
+      "name": "G6 fully deterministic: two full runs are identical",
+      "passed": true
+    },
+    {
+      "detail": "pass_in_all_k=1.0",
+      "name": "G7 with all noise knobs at zero every question passes all K runs",
+      "passed": true
+    },
+    {
+      "detail": "hand-built reasoning divergence attributed to reasoning",
+      "name": "G8 aligner returns None for identical traces and the right step for a hand-built divergence",
+      "passed": true
+    },
+    {
+      "detail": "codes=(0, 2, 2)",
+      "name": "G9 CLI check exit codes 0 / 2 / 2 (pass / bad k / missing file)",
+      "passed": true
+    },
+    {
+      "detail": "byte-identical payload",
+      "name": "G10 report deterministic across rebuilds",
+      "passed": true
+    }
+  ],
+  "total": 10
+}
